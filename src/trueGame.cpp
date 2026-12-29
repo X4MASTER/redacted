@@ -1,5 +1,5 @@
 /*
-This ia the code for the Game itself 
+This is the code for the Game itself 
 everything on the other file waa just the pre-game intro.
 
 (Tho this is kinda empty)
