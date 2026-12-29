@@ -26,8 +26,8 @@ int main() {
     ma_sound sfx1 ;
     ma_sound_init_from_file(&engine, "audio/sfx1.wav", 0 , nullptr, nullptr, &sfx1 ) ;
 
- std::cout << termcolor::magenta <<"\nA game made by: MASTERZSS \n" << termcolor::reset ; // I wish there was a way to add my logo here like on the MD. 
- std::cout << "v0.0.2\n\n" ;  
+ std::cout <<"\nA game made by: "<< termcolor::magenta << "MASTERZSS"<<termcolor::reset ; // I wish there was a way to add my logo here like on the MD. 
+ std::cout << "v0.0.3\n\n" ;  
 
     char areUsure ; // Only used for Y/N type situations.
     
@@ -36,7 +36,7 @@ int main() {
     std::string name ; // This is for player name 
     std::string quizValues ; // This is for the Quiz answers. 
 
-    std::cout << "Welcome!\n\nThis is your complementary introduction system!\n\n(Note:\nPress ENTER to continue)\n\n" ;
+    std::cout << "Welcome!\n\nThis is your complementary introduction system!\n\n(Note:Press ENTER to continue)\n\n" ;
     
     std::cin.get() ;
     ma_sound_start(&sfx1) ; // Does this play?
@@ -44,7 +44,7 @@ int main() {
     while (dummyBool ) {
         std::cout << "What's your name?\n\n" ;
         std::getline(std::cin >> std::ws, name) ;
-        std::cout << "\nAre you sure?\n(Y/N)\n\n(Note:\nYou can't change it later)\n\n" ;
+        std::cout << "\nAre you sure?\n(Y/N)\n\n(Note:You can't change it later)\n\n" ;
         std::cin >> areUsure ; 
         std::cin.ignore() ;
         
@@ -151,7 +151,7 @@ int main() {
    
     // Code Block 3:
 
-    std::cout << "\nThat looks about right!!\nNow the the fourth question!!\n\n" ;
+    std::cout << "\nThat looks about right!!\nNow the fourth question!!\n\n" ;
   
     std::cin.get();
     

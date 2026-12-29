@@ -15,7 +15,7 @@ ma_engine engine ;
 ma_engine_init(nullptr, &engine) ;
     
     std::cout << termcolor::red << "\nWIP\n\n" << termcolor::reset  ;
-    std::cout << '\n' << name << "\n\n" ;
+    
     
     
     
