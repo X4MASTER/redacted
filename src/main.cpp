@@ -27,7 +27,7 @@ int main() {
     ma_sound_init_from_file(&engine, "audio/sfx1.wav", 0 , nullptr, nullptr, &sfx1 ) ;
 
  std::cout << termcolor::magenta <<"\nA game made by: MASTERZSS \n" << termcolor::reset ; // I wish there was a way to add my logo here like on the MD. 
- std::cout << "v1.0.0\n\n" ;  
+ std::cout << "v0.0.2\n\n" ;  
 
     char areUsure ; // Only used for Y/N type situations.
     
