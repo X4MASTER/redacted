@@ -1,15 +1,21 @@
+
+
+ <p align="center">
+  <img src="md_media/logoGame.png" alt="Logo Game" height="180">
+</p>
+
 # WELCOME!!
 
->[!WARNING]
+>[!NOTE]
 > REDACTED is on development and this is an early version
 
 **This is all the info you need to run this!!**
 
-* You'll need a way to compile the code files and then run the program.
+* You'll need to compile the code files and then run the program.
 
-* If you don't trust the code, feel free to read it yourself or ask an AI to review it if you're new to C++.
+* If you don't trust the code, feel free to read it yourself or ask an AI to review it.
 
-* Once that's done, everything should work properly.
+* Once compiling is done, everything should work properly when run.
 
 * Any feedback is welcome!
 
