@@ -6,8 +6,7 @@
 
 # WELCOME!!
 >[!WARNING]
-> AI Hasn't been used on this project.
-> All code is human made (By Me).
+> AI Hasn't been used on this project,All code is human made (By Me).
 
 >[!NOTE]
 > REDACTED is on development and this is an early version.
