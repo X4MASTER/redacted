@@ -1,6 +1,6 @@
 # WELCOME!!
 
->[!WARNING]
+>[!NOTE]
 > REDACTED is on development and this is an early version
 
 **This is all the info you need to run this!!**
