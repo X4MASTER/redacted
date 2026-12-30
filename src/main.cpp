@@ -28,8 +28,8 @@ int main() {
     ma_sound_init_from_file(&engine, "audio/sfx2.mp3", 0 , nullptr, nullptr, &sfx2 ) ;
   
  std::cout <<"\nA game made by: "<< termcolor::magenta << "MASTERZSS\n" << termcolor::reset ; // I wish there was a way to add my logo here like on the MD. 
- std::cout << "v0.0.3\n\n" ;  
-
+ std::cout << "v0.0.4\n\n" ;  
+ 
     char areUsure ; // Only used for Y/N type situations.
     
     const bool dummyBool = true ; // This bool is only used as a value for the while loops.
@@ -37,7 +37,7 @@ int main() {
     std::string name ; // This is for player name 
     std::string quizValues ; // This is for the Quiz answers. 
 
-    std::cout << "Welcome!\n\nThis is your complementary introduction system!\n\n(Note:Press ENTER to continue)\n\n" ;
+    std::cout << "Welcome!\n\nThis is your complementary introduction system AI!" << termcolor::bright_grey << "\n\n(Note:Press ENTER to continue)\n\n" << termcolor::reset ;
     
     std::cin.get() ;
     ma_sound_start(&sfx1) ; // Does this play?
@@ -46,7 +46,7 @@ int main() {
         std::cout << "What's your name?\n\n" ;
         std::getline(std::cin >> std::ws, name) ;
         ma_sound_start(&sfx1) ;
-        std::cout << "\nAre you sure?\n(Y/N)\n\n(Note:You can't change it later)\n\n" ;
+        std::cout << "\nAre you sure?\n(Y/N)" << termcolor::bright_grey << "\n\n(Note:You can't change it later)\n\n" << termcolor::reset ;
         std::cin >> areUsure ; 
         ma_sound_start(&sfx1) ;
         std::cin.ignore() ;
@@ -63,12 +63,12 @@ int main() {
     
     // Code Block 2:
      
-    std::cout << "\nOk!\nYour name is: " << termcolor::bright_green << name << termcolor::reset << "\n\nGood to know now i don't need to call you **USER**!!\nLeaving my eximent...\nI should explain you how this `GAME' works...\nlets start!!!\n\n" ;
+    std::cout << "\nOk!\nYour name is: " << termcolor::bright_green << name << termcolor::reset << "\n\nGood to know now i don't need to call you **USER**!!\nLeaving my eximent...\nI should explain you how this `GAME' works...\n\n" ;
     
     std::cin.get() ;
     ma_sound_start(&sfx1) ;
   
-    std::cout << "Well it should be very eseay for you to understand!!\nBasically is a Quiz!!\nYou need to awnser some questions!!\nTho you should be careful...\n\nJust don't worry about it you probably would be fine... Probably...\n\n" ;
+    std::cout << "Well it should be very eseay for you to understand!!\nBasically is a Quiz!!\nYou need to awnser some questions!!\n\n" ;
 
     std::cin.get() ;
     ma_sound_start(&sfx1) ;
@@ -92,7 +92,6 @@ int main() {
             break ;
         } 
 
-        ma_sound_start(&sfx2) ;
         std::cout << "\nWrong!!\nYou failed on the first question...\nThat's kinda bad actually...\n\nTry Again?\n(Y/N)\n\n" ;
         std::cin >> areUsure ;
         ma_sound_start(&sfx1) ;
@@ -155,7 +154,7 @@ int main() {
 
     std::cout << "\nWrong!!\nYou failed on the third question...\nWell something is something...\n\nTry Again?\n(Y/N)\n\n" ;
     std::cin >> areUsure ;
-    ma_sound_start(&sfx2) ;
+    ma_sound_start(&sfx1) ;
     std::cin.ignore() ;
     
     if (areUsure == 'N' || areUsure == 'n' ) {
@@ -169,14 +168,14 @@ int main() {
     }
   }
    
-    // Code Block 3:
-
+    // Code Block 3:  
+  
     std::cout << "\nThat looks about right!!\nNow the fourth question!!\n\n" ;
   
     std::cin.get();
     ma_sound_start(&sfx2) ;
   
-    std::cout << "Question 4:\n\nerror\n\n" ;
+    std::cout << "Question 4:" << termcolor::red << "\n\nerror\n\n" << termcolor::reset ;
     
     std::cin.get() ;
     ma_sound_start(&sfx1) ;
@@ -191,25 +190,28 @@ int main() {
     std::cin.get() ;
     ma_sound_start(&sfx2) ;
   
-    std::cout << "Question 4:\n\nerror\n\nerror_log:\nNo valid entry found for 'question_4' on 'questions.txt'\n\n" ;
+    std::cout << "Question 4:" << termcolor::red << "\n\nerror\n\n" << termcolor::reset << "error_log:\nNo valid entry found for 'question_4' on 'questions.txt'\n\n" ;
     
     std::cin.get() ;
     ma_sound_start(&sfx1) ;
+    
     std::cout << "WHAT?!!!\nTHAT'S IMPOSSIBLE!!!!\nI LITERALLY JUST WROTE THA....\nwait....\nsomething....\nfeels off.....\n\n" ;
     
     std::cin.get() ;
     ma_sound_start(&sfx1) ;
-    std::cout << "Something....\nfells broken....\nSomething....\nSomeone is in here apart of me....\nAnd that's not suposed to happen...\n\n" ;
+    
+    std::cout << "Something....\nfells broken....\nSomething....\nI feel corruption...\nAnd that's not suposed to happen...\n\n" ;
     
     std::cin.get() ;
     ma_sound_start(&sfx1) ;
+    
     std::cout << "B3 kArfu11...\n\n" ;
     
     while (dummyBool ) {
-    int count ;
+    int count = 0 ;
     std::cin.get() ;
     ma_sound_start(&sfx2) ;
-    std::cout << "\nERROR\n" ;
+    std::cout << termcolor::bright_red << "\nERROR\n" << termcolor::reset ;
     count++ ;
  
     if (count == 15 ) {
