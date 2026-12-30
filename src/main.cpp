@@ -23,10 +23,11 @@ int main() {
     
     ma_engine engine ;
     ma_engine_init(nullptr, &engine ) ;
-    ma_sound sfx1 ;
+    ma_sound sfx1, sfx2 ;
     ma_sound_init_from_file(&engine, "audio/sfx1.wav", 0 , nullptr, nullptr, &sfx1 ) ;
-
- std::cout <<"\nA game made by: "<< termcolor::magenta << "MASTERZSS"<<termcolor::reset ; // I wish there was a way to add my logo here like on the MD. 
+    ma_sound_init_from_file(&engine, "audio/sfx2.mp3", 0 , nullptr, nullptr, &sfx2 ) ;
+  
+ std::cout <<"\nA game made by: "<< termcolor::magenta << "MASTERZSS\n" << termcolor::reset ; // I wish there was a way to add my logo here like on the MD. 
  std::cout << "v0.0.3\n\n" ;  
 
     char areUsure ; // Only used for Y/N type situations.
@@ -44,13 +45,16 @@ int main() {
     while (dummyBool ) {
         std::cout << "What's your name?\n\n" ;
         std::getline(std::cin >> std::ws, name) ;
+        ma_sound_start(&sfx1) ;
         std::cout << "\nAre you sure?\n(Y/N)\n\n(Note:You can't change it later)\n\n" ;
         std::cin >> areUsure ; 
+        ma_sound_start(&sfx1) ;
         std::cin.ignore() ;
         
         if (areUsure == 'Y' || areUsure == 'y' ) {
             break ;
        } else if (areUsure != 'Y' && areUsure != 'y' && areUsure != 'N' && areUsure != 'n' ) {
+    ma_sound_start(&sfx2) ;
     std::cout << "\nSorry...\n\nThat is NOT an accepted value\n\n" ;
     return 0 ;
       
@@ -59,38 +63,46 @@ int main() {
     
     // Code Block 2:
      
-    std::cout << "\nOk!\nYour name is: " << name << "\n\nGood to know now i don't need to call you **USER**!!\nLeaving my eximent...\nI should explain you how this `GAME' works...\nlets start!!!\n\n" ;
+    std::cout << "\nOk!\nYour name is: " << termcolor::bright_green << name << termcolor::reset << "\n\nGood to know now i don't need to call you **USER**!!\nLeaving my eximent...\nI should explain you how this `GAME' works...\nlets start!!!\n\n" ;
     
     std::cin.get() ;
-    
+    ma_sound_start(&sfx1) ;
+  
     std::cout << "Well it should be very eseay for you to understand!!\nBasically is a Quiz!!\nYou need to awnser some questions!!\nTho you should be careful...\n\nJust don't worry about it you probably would be fine... Probably...\n\n" ;
 
     std::cin.get() ;
-    
+    ma_sound_start(&sfx1) ;
+  
     std::cout << "......................\n\n" ;
   
     std::cin.get() ;
+    ma_sound_start(&sfx1) ;
   
     std::cout << "Let's start with this Quiz!!!\n\n" ;
     
     std::cin.get() ;
-    
+    ma_sound_start(&sfx1) ;
+  
     while (dummyBool ) {
         std::cout << "\nQuestion 1:\n\nWhat is the capital of the UK?\n\n" ;
         std::cin >> quizValues ;
-        
+        ma_sound_start(&sfx1) ;
+      
          if (quizValues == "London" || quizValues == "london" ) {
             break ;
         } 
-        
+
+        ma_sound_start(&sfx2) ;
         std::cout << "\nWrong!!\nYou failed on the first question...\nThat's kinda bad actually...\n\nTry Again?\n(Y/N)\n\n" ;
         std::cin >> areUsure ;
+        ma_sound_start(&sfx1) ;
         std::cin.ignore() ; // This apparently dosen't work on this case if you make it a multiple letter value.
         
         if (areUsure == 'N' || areUsure == 'n' ) {
             std::cout << "\nOk them!!\n\nYou didn't want to continue!!\n\n" ;
             return 0 ;
         } else if (areUsure != 'Y' && areUsure != 'y' && areUsure != 'N' && areUsure != 'n' ) {
+    ma_sound_start(&sfx2) ;
     std::cout << "\nSorry...\n\nThat is NOT an accepted value\n\n" ;
     return 0 ;
       
@@ -100,23 +112,27 @@ int main() {
     std::cout << "\nThat looks about right!!\nNow the second question!!\n\n" ;
     
     std::cin.get() ;
-    
+    ma_sound_start(&sfx1) ;
+  
     while (dummyBool ) {
         std::cout << "Question 2:\n\nWhat are the first 3 numbers of PI ?\n\n" ;
         std::cin >> quizValues ;
-        
+        ma_sound_start(&sfx1) ;
+      
         if (quizValues == "3.14" ) {
             break ;
         }
-        
+    
         std::cout << "\nWrong!!\nYou failed on the second question...\nThat's not that bad actually...\n\nTry Again?\n(Y/N)\n\n" ;
         std::cin >> areUsure ;
+        ma_sound_start(&sfx1) ;
         std::cin.ignore() ;
         
         if (areUsure == 'N' || areUsure == 'n' ) {
             std::cout << "\nOk them!!\n\nYou didn't want to continue!!\n\n" ;
             return 0 ;
         } else if (areUsure != 'Y' && areUsure != 'y' && areUsure != 'N' && areUsure != 'n' ) {
+    ma_sound_start(&sfx2) ;
     std::cout << "\nSorry...\n\nThat is NOT an accepted value\n\n" ;
     return 0 ;
       
@@ -126,23 +142,27 @@ int main() {
     std::cout << "\nThat looks about right!!\nNow the third question!!\n\n" ;
 
     std::cin.get() ;
+    ma_sound_start(&sfx1) ;
   
   while (dummyBool) {
     std::cout << "\nWhat's the real name of The Rock?\n\n" ;
     std::getline(std::cin >> std::ws, quizValues ) ;
-   
+    ma_sound_start(&sfx1) ;
+    
     if (quizValues == "Dwayne Johnson" || quizValues == "dwayne johnson" || quizValues == "Dwayne" || quizValues == "dwayne" ) {
       break ;
     }
 
     std::cout << "\nWrong!!\nYou failed on the third question...\nWell something is something...\n\nTry Again?\n(Y/N)\n\n" ;
     std::cin >> areUsure ;
+    ma_sound_start(&sfx2) ;
     std::cin.ignore() ;
     
     if (areUsure == 'N' || areUsure == 'n' ) {
       std::cout << "\nOk them!!\n\nYou didn't want to continue!!\n\n" ;
       return 0 ; 
     } else if (areUsure != 'Y' && areUsure != 'y' && areUsure != 'N' && areUsure != 'n' ) {
+    ma_sound_start(&sfx2) ;
     std::cout << "\nSorry...\n\nThat is NOT an accepted value\n\n" ;
     return 0 ;
       
@@ -154,36 +174,41 @@ int main() {
     std::cout << "\nThat looks about right!!\nNow the fourth question!!\n\n" ;
   
     std::cin.get();
-    
+    ma_sound_start(&sfx2) ;
+  
     std::cout << "Question 4:\n\nerror\n\n" ;
     
     std::cin.get() ;
-    
+    ma_sound_start(&sfx1) ;
+  
     std::cout << "What? What you mean by error?\n\n" ;
     
     std::cin.get() ;
-
+    ma_sound_start(&sfx1) ;
+  
     std::cout << "Let me check something...\n\n" ;
 
     std::cin.get() ;
- 
+    ma_sound_start(&sfx2) ;
+  
     std::cout << "Question 4:\n\nerror\n\nerror_log:\nNo valid entry found for 'question_4' on 'questions.txt'\n\n" ;
     
     std::cin.get() ;
-    
+    ma_sound_start(&sfx1) ;
     std::cout << "WHAT?!!!\nTHAT'S IMPOSSIBLE!!!!\nI LITERALLY JUST WROTE THA....\nwait....\nsomething....\nfeels off.....\n\n" ;
     
     std::cin.get() ;
-    
+    ma_sound_start(&sfx1) ;
     std::cout << "Something....\nfells broken....\nSomething....\nSomeone is in here apart of me....\nAnd that's not suposed to happen...\n\n" ;
     
     std::cin.get() ;
-    
+    ma_sound_start(&sfx1) ;
     std::cout << "B3 kArfu11...\n\n" ;
     
     while (dummyBool ) {
     int count ;
     std::cin.get() ;
+    ma_sound_start(&sfx2) ;
     std::cout << "\nERROR\n" ;
     count++ ;
  
@@ -193,7 +218,8 @@ int main() {
  }
     
     std::cin.get() ;
-    
+    ma_sound_start(&sfx1) ;
+  
     std::cout << "\033[2J\033[H" ;
   
   trueGame(name) ; 
