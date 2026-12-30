@@ -23,6 +23,10 @@ jobs:
         run: |
           g++ -std=c++20 -I. -Isrc src/main.cpp src/trueGame.cpp -o redacted -lpthread -lm -ldl
 
-      - name: Verify binary output
-        run: ls -lh redacted
+      - name: Upload compiled binary artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: redacted-linux-x64
+          path: redacted
+          retention-days: 14
 
