@@ -1,0 +1,28 @@
+# AI-assisted configuration: generated with AI help and adapted for REDACTED.
+name: Build REDACTED
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build-linux:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install audio development libraries
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libasound2-dev libpulse-dev
+
+      - name: Compile REDACTED
+        run: |
+          g++ -std=c++20 -I. -Isrc src/main.cpp src/trueGame.cpp -o redacted -lpthread -lm -ldl
+
+      - name: Verify binary output
+        run: ls -lh redacted
+
