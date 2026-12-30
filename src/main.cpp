@@ -40,7 +40,7 @@ int main() {
     std::cout << "Welcome!\n\nThis is your complementary introduction system AI!" << termcolor::bright_grey << "\n\n(Note:Press ENTER to continue)\n\n" << termcolor::reset ;
     
     std::cin.get() ;
-    ma_sound_start(&sfx1) ; // Does this play?
+    ma_sound_start(&sfx1) ;
     
     while (dummyBool ) {
         std::cout << "What's your name?\n\n" ;
