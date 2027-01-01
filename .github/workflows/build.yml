@@ -10,9 +10,9 @@ on:
   workflow_dispatch:
     inputs:
       tag_name:
-        description: "Release tag (e.g. v0.0.1)"
+        description: "Release tag (e.g. v0.1.0)"
         required: true
-        default: "v0.0.1-dev"
+        default: "v0.1.0-dev"
 
 permissions:
   contents: write
@@ -61,13 +61,15 @@ jobs:
 
           $result = Set-AuthenticodeSignature -FilePath "$env:RUNNER_TEMP\REDACTED.exe" `
             -Certificate $cert `
-            -HashAlgorithm SHA256 `
-            -TimestampServer "http://timestamp.digicert.com"
+            -HashAlgorithm SHA256
 
           Remove-Item $pfxPath -Force -ErrorAction SilentlyContinue
           Write-Host "Signature status: $($result.Status)"
+          Write-Host "Status message: $($result.StatusMessage)"
+          Write-Host "Signer: $($result.SignerCertificate.Subject)"
+
           if ($result.Status -eq 'HashMismatch' -or $result.Status -eq 'NotSigned') {
-            throw "Signing failed with status: $($result.Status)"
+            throw "Signing failed with status: $($result.Status) - $($result.StatusMessage)"
           }
 
       - name: Package release artifact
