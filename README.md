@@ -27,6 +27,7 @@
 ./redacted
  ```
   * Or just download the windows build from **Releases** (the zip too cuz u need to put the exe inside that folder so it haves sound)
+    
 Have a great day and bye!
 
 **-MASTERZSS** <img src="md_media/logo.png" alt="Logo" height="36" valign="middle">
