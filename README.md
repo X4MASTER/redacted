@@ -23,7 +23,7 @@
  * Run this to build the code:
 
 ```bash
- g++ -std=c++20 -I. main.cpp gameQuiz.cpp error.cpp calculator.cpp print.cpp -o redacted -lpthread -lm
+ g++ -std=c++20 -I. main.cpp gameQuiz.cpp error.cpp calculator.cpp print.cpp codeLogic.cpp -o redacted -lpthread -lm
 ./redacted
  ```
 

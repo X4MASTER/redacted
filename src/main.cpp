@@ -2,9 +2,10 @@
 #define MINIAUDIO_IMPLEMENTATION // Learning how miniaudio works was a headache (It's better too define it on another file but for this code is not really necessary)
 
 #include <iostream> // Necessary includes 
+#include <string>
 #include "library/miniaudio.h"
 #include "library/termcolor.hpp"
-#include "voids.hpp"
+#include "hpp/voids.hpp"
 
 int main() { // Main function 
   
@@ -36,7 +37,7 @@ onComand = false ;
 std::getline(std::cin, command ) ;
   
 if (command == "/info" ) { // This is the else if stack all the game runs here (Very messy on my opinion nothing i can do tho)
-std::cout << termcolor::cyan << "\nInfo:\n\n" << termcolor::bright_white << "WIP\n\n" << termcolor::reset ; // Info is a chunk of text so large that it won't fit here so thats why it is wip until i learn how fstream works (if u know how please teach me i need help)
+std::cout << termcolor::cyan << "\nInfo:\n\n" << termcolor::bright_white << "WIP\n\n" << termcolor::reset ; //  This is gonna be huge 
 } else if (command == "/user" ) {
 std::cout << termcolor::cyan << "\nUsername:\n\n" << termcolor::bright_grey << "*REDACTED*\n\n" << termcolor::reset ;
 } else if (command == "/commands" ) {
@@ -68,29 +69,32 @@ std::cout << termcolor::cyan << "\nUsername:\n\n" << termcolor::bright_grey << "
 } else if (command == "/exit" ) { // This is supposed to be called shutdown but i don't care is exit now XD
   std::cout << termcolor::cyan << "\nAre you sure?\n(Y/N)\n\n" << termcolor::reset ;
   onComand = true ;
-  char areUsure ;
-  std::cin >> areUsure ;
+  std::string areUsure ;
+  std::getline(std::cin, areUsure ) ;
 
-if (areUsure == 'Y' || areUsure == 'y' ) {
+if (areUsure == "Y" || areUsure == "y" ) {
 std::cout << termcolor::red << "Shutting Down...\n\n" << termcolor::reset ;
 std::cout << termcolor::dark << "You will be back...\n\n" << termcolor::reset ;
 return 0 ;
-  } else if (areUsure != 'N' && areUsure != 'n' ) {
+  } else if (areUsure != "N" && areUsure != "n" ) {
   errorCount++ ;
   std::cout << termcolor::bright_yellow << "\nWARNING!\nThat's not a valid value!!  " << termcolor::dark << "(" << errorCount << "/5)\n\n" << termcolor::reset ;
   }
 } else if (command == "/clear" ) { // This one is self explanatory and it's a classic (Correct me if im wrong but does all OS have the clear command?)
   std::cout << "\033[2J\033[H" ;
   print() ;
-} else if (errorCount >= 5 ) {
+} 
+if (command != "/info" && command != "/user" && command != "/commands" && command != "/gameQuiz" && command != "/calculator" && command != "/code" && command != "/exit" && command != "/clear" && !onComand ) {
+errorCount++ ;
+std::cout << termcolor::bright_red << "\nERROR: " << command << " Is not a valid command or is empty!!  " << termcolor::dark << "(" << errorCount << "/5)\n\n" << termcolor::reset ;
+ }
+  if (errorCount >= 5 ) {
   onComand = true ;
   std::cout << "\033[2J\033[H" ;
   error() ;
   errorCount = 0 ;
-} else if (command != "/info" && command != "/user" && command != "/commands" && command != "/gameQuiz" && command != "/calculator" && command != "/code" && command != "/exit" && command != "/clear" && !onComand ) {
-errorCount++ ;
-std::cout << termcolor::bright_red << "\nERROR: " << command << " Is not a valid command or is empty!!  " << termcolor::dark << "(" << errorCount << "/5)\n\n" << termcolor::reset ;
- }
+ } 
+
 }
 
 ma_sound_uninit(&sfx1) ; // This 2 are basically unnecessary for this program (cuz it never gets to this point) but i have it anyway

@@ -1,6 +1,6 @@
 #include <iostream> 
 #include "library/termcolor.hpp"
-#include "voids.hpp"
+#include "hpp/voids.hpp"
 
 void print(bool errorCode) {
 
