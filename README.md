@@ -6,7 +6,7 @@
 > AI Hasn't been used on this project, All code is human made (By Me).
 
 >[!NOTE]
-> REDACTED is on development and this is an early version (Actually everything you see here is getting >removed on final version).
+> REDACTED is on development and this is an early version.
 
 **This is all the info you need to run this!!** <img src="md_media/logoGame.png" alt="LogoGame" height="50" valign="middle">
 
